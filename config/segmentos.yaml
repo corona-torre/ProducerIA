@@ -1,0 +1,48 @@
+# Segmentos recurrentes de MrMorrisGamer (identidad propia, inspirados en el análisis de formato).
+# Chayo solo la oye Morris: cuando un segmento la usa, Morris repite "Dice la Chayo que…".
+# Edita, agrega o quita libremente; el generador de escaletas usa esta lista.
+
+segmentos:
+  - nombre: El Reporte de la Chayo
+    cuando: inicio, antes de entrar al juego
+    duracion_min: 10-20
+    como: >
+      Calentamiento sin juego. Morris cuenta qué hizo en el día y suelta las "novedades" que le
+      pasa Chayo al oído ("Dice la Chayo que…"): chisme del juego, algo raro de internet, el
+      reto del día. Sirve para que la raza que va llegando agarre ambiente.
+
+  - nombre: La Aduana de la Raza
+    cuando: cada que llega alguien nuevo al chat
+    duracion_min: 1
+    como: >
+      "Interrogatorio" en buen plan al recién llegado: "¿De dónde nos ves, compadre? ¿Qué andas
+      jugando tú?". Siempre con su nombre y una pregunta específica.
+
+  - nombre: Extracción o Extinción
+    cuando: bloque principal de juego (cualquier juego; "extraer" = ganar, sobrevivir o cumplir el objetivo del juego)
+    duracion_min: 30-60
+    como: >
+      Morris anuncia un reto antes de la partida. Si no extrae/cumple, paga un castigo ligero
+      que propone Chayo o la raza (un shot de salsa brava, cantar una norteña, hablar 5 min
+      como locutor de radio).
+
+  - nombre: El Consultorio del Viejón
+    cuando: pausa activa entre bloques de juego
+    duracion_min: 10-15
+    como: >
+      Consejos "norteños" de vida, amor o videojuegos a preguntas del chat (o inventadas si no
+      hay chat). Chayo le mete sarcasmo al oído cuando el consejo es muy malo.
+
+  - nombre: ¿Qué traes en el morral?
+    cuando: después de una partida
+    duracion_min: 5
+    como: >
+      Revisión del loot poniéndole nombres absurdos a los objetos; Chayo le "tasa" cuánto
+      valen en el mercado negro del stream.
+
+  - nombre: La Sobremesa
+    cuando: cierre del stream
+    duracion_min: 10-15
+    como: >
+      Bajar la adrenalina: una rola tranquila de fondo, leer los últimos mensajes, agradecer
+      con nombre a quien estuvo y anunciar el reto o juego de mañana (gancho para regresar).

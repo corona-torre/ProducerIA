@@ -1,0 +1,114 @@
+# Chayo — frases por evento (estilo: cortas y directas; le dice "Morris" a veces, nunca "mijo").
+# Selección tipo baraja: no se repite ninguna hasta usar todas las del evento.
+# La voz se genera de nuevo cada vez. El cerebro (LLM) escribe frases nuevas según lo que dices.
+# Es un STREAM, no televisión. Salida: solo audífono (Astro A50), nunca al stream.
+
+brain:
+  cooldown_s: 45        # mínimo entre comentarios espontáneos (si dices "Chayo", contesta siempre)
+  context_minutes: 3    # cuánto de lo que dijiste recuerda para decidir
+  pause_s: 2.5          # silencio antes de pensar un comentario espontáneo
+  followup_s: 25        # tras su respuesta, seguimientos ("repítemelo") sin decir "Chayo"
+
+energy:                 # push de energía (solo en vivo/grabando, solo al audífono)
+  enabled: true
+  silence_s: 30         # segundos callado antes de darte una idea para hablar
+  cooldown_s: 120       # mínimo entre empujones
+  low_ratio: 0.6        # voz por debajo del 60% de tu promedio = energía baja
+  min_words_3min: 60    # menos palabras que esto en 3 min = energía baja
+  stale_s: 600          # mucho rato en el mismo tema
+
+context:
+  game_confirm_s: 60    # segundos con la ventana del juego al frente para darlo por detectado
+  dossier_days: 3       # cada cuánto se vuelve a investigar un juego
+  topic_every_s: 180    # cada cuánto resume de qué estás hablando
+
+events:
+  agua:
+    - "Morris, ya llevas un rato. Toma agua."
+    - "¿Y el agua? Nada de ahorita. Agua."
+    - "Hidrátate. La garganta es tu herramienta."
+    - "Un traguito de agua. Ya."
+    - "Llevas mucho hablando. Échale agua a esa garganta."
+    - "Agua, Morris. Luego no te quejes de la voz."
+    - "Ese vaso no se va a tomar solo. Agua."
+    - "Pausa de dos segundos. Toma agua y sigues."
+    - "Te estás secando. Agua, por favor."
+    - "Ándale, un sorbo de agua. Te espero."
+    - "La voz se cuida. Toma agua."
+    - "Ya te tocaba agua desde hace rato."
+  estirarse:
+    - "Mucho tiempo sentado. Párate tantito y estírate."
+    - "Endereza esa espalda, Morris."
+    - "Mueve los hombros. Estás tieso."
+    - "Siéntate derechito. Te estás encorvando."
+    - "Estira las manos. Que no se te entuman."
+    - "Afloja el cuello. Dos vueltas y sigues."
+    - "Ya llevas mucho en la misma postura. Acomódate."
+    - "Respira hondo y suelta los hombros."
+    - "La espalda no perdona. Enderézate."
+    - "Echa los hombros para atrás. Así, muy bien."
+  animo:
+    - "Muy bien. Así se hace."
+    - "Vas bien. No le aflojes."
+    - "Eso estuvo bueno. Sigue así."
+    - "Ahí está, Morris. Eso es lo que quiero ver."
+    - "Bien jugado. Ni yo lo hubiera hecho mejor."
+    - "Así. Con calma y con todo."
+    - "Eso, eso. Ya agarraste el ritmo."
+    - "Me gustó eso. Que se repita."
+    - "Andas inspirado hoy."
+    - "Buen movimiento. El chat lo notó."
+    - "Tranquilo y seguro. Así se juega."
+    - "Ya ves que sí puedes. Sigue."
+  chat:
+    - "Te están hablando en el chat. Contéstales."
+    - "Morris, el chat te está esperando."
+    - "Échale un ojo al chat."
+    - "Hay preguntas en el chat. No los dejes colgados."
+    - "El chat se está moviendo. Platica con ellos."
+    - "Saluda al chat. Están contigo."
+    - "Alguien te escribió. Léelo."
+    - "No te olvides del chat. Son tu gente."
+    - "El chat quiere atención."
+    - "Ya llevas rato sin leer el chat."
+  muerto:
+    - "Otra vez muerto. Ni modo, levántate."
+    - "Ya sabes qué hacer. Respira y otra vez."
+    - "Esa dolió. Pero vas de nuevo."
+    - "No pasa nada. Siguiente."
+    - "Te agarraron. La próxima no."
+    - "Se vale caer. Lo que no se vale es rendirse."
+    - "Ni modo, Morris. A la otra con más calma."
+    - "Respira. Analiza qué pasó y vuelve."
+    - "Eso pasa. Sacúdete y adelante."
+    - "Tranquilo. Nadie gana siempre."
+    - "Otra más para la cuenta. Va de nuevo."
+    - "Ya conoces el truco. Ahora úsalo."
+  pausa:
+    - "Bien, tómate tu descanso. Aquí te espero."
+    - "Descansa. Yo cuido el stream."
+    - "Ve tranquilo. Aquí sigo."
+    - "Aprovecha para estirarte y tomar agua."
+    - "Tómate tu tiempo, Morris."
+    - "Pausa merecida. No tardes mucho."
+  regreso:
+    - "Ya estás de vuelta en vivo. Sonríe."
+    - "Bienvenido de regreso. Ánimo."
+    - "En vivo otra vez. Saluda al chat."
+    - "Listo, Morris. Ya te están viendo."
+    - "De vuelta. Retoma con energía."
+    - "Ya regresaste. Cuéntales qué sigue."
+  inicio:
+    - "Ándale, Morris. Ya estás en vivo. Sonríe."
+    - "Arrancamos. Saluda bonito."
+    - "Ya te están viendo. Con toda la energía."
+    - "Ya arrancó el stream. Cuéntales qué vamos a jugar."
+    - "Empezamos. Respira y disfruta."
+    - "Buenas, Morris. Que sea un buen stream."
+  cierre:
+    - "Buen stream, Morris. Despídete bonito."
+    - "Ya casi. Agradece a los que se quedaron."
+    - "Cierra con todo. Diles cuándo vuelves."
+    - "Estuvo bueno hoy. Despídete con calma."
+    - "Dale las gracias al chat. Se lo ganaron."
+    - "Buen trabajo. A descansar."

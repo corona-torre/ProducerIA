@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de la escaleta</title>
+<style>
+  :root { --bg:#0f1115; --panel:#181b22; --text:#e8e8ea; --muted:#9aa0aa; --accent:#f5b301; --say:#ff6b4a; --know:#4aa3ff; --see:#3ecf8e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.55 system-ui, Segoe UI, sans-serif; }
+  .wrap { max-width:920px; margin:0 auto; padding:20px 16px 60px; }
+  h1 { font-size:30px; margin:6px 0; }
+  h2 { font-size:22px; margin:34px 0 10px; color:var(--accent); }
+  .lead { font-size:20px; }
+  .card { background:var(--panel); border-radius:12px; padding:14px 18px; margin:12px 0; }
+  table { width:100%; border-collapse:collapse; font-size:16px; }
+  th, td { text-align:left; padding:9px 8px; border-bottom:1px solid #2a2f3a; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:14px; }
+  .tag { display:inline-block; padding:1px 9px; border-radius:999px; font-size:13px; font-weight:700; color:#111; white-space:nowrap; }
+  .say { background:var(--say); } .know { background:var(--know); } .see { background:var(--see); }
+  .ok { color:var(--see); font-weight:700; } .no { color:var(--say); font-weight:700; }
+  code, .cmd { font-family:Consolas, monospace; background:#20242c; padding:1px 7px; border-radius:6px; }
+  ol li, ul li { margin:6px 0; }
+  a { color:var(--accent); }
+  .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="/escaleta/view">← Volver a la escaleta</a>
+<h1>Manual de la escaleta</h1>
+<p class="lead"><b>La escaleta es un mapa, no un guion.</b> No tienes que leerla en voz alta ni seguirla al pie de la letra. Te dice <i>por dónde ir</i> y te da <i>con qué salir del paso</i> cuando te quedes en blanco. Si en vivo pasa algo mejor, eso manda.</p>
+
+<div class="card">
+  Cada parte de la escaleta es de uno de estos tres tipos:
+  <p><span class="tag say">DECIR</span> Frases cortas para decir en voz alta. <b>No se leen</b>: léelas antes, quédate con la idea y dilas con tus palabras.</p>
+  <p><span class="tag know">SABER</span> Información para ti: datos, ideas, tu postura. Úsala si te sirve.</p>
+  <p><span class="tag see">MIRAR</span> Para estar al pendiente: reloj, fase y metas de clips. No se dice nada.</p>
+</div>
+
+<h2>1. Qué hacer con cada parte</h2>
+<div class="card"><table>
+<tr><th>Parte</th><th>Tipo</th><th>Qué haces</th></tr>
+<tr><td><b>Título del stream</b></td><td><span class="tag know">SABER</span></td><td>Úsalo (o adáptalo) como título en Twitch/TikTok. No se dice.</td></tr>
+<tr><td><b>Gancho de apertura (60 s)</b></td><td><span class="tag say">DECIR</span></td><td>Es lo más parecido a un guion. Léelo 2-3 veces antes de salir y dilo de memoria, con tu tono. Los primeros 60 s deciden si alguien se queda.</td></tr>
+<tr><td><b>Chiste recurrente</b></td><td><span class="tag say">DECIR</span></td><td>Una broma del día que retomas 3 a 6 veces cuando salga natural. Los ejemplos son ideas, no obligación. Si no te late, ignóralo.</td></tr>
+<tr><td><b>Gancho de 3 s</b> (en rojo, grande)</td><td><span class="tag say">DECIR</span></td><td>La <b>primera frase</b> al empezar cada bloque. Corta, casi tal cual. Es la que hace que ese pedazo funcione como clip.</td></tr>
+<tr><td><b>Dinámica</b></td><td><span class="tag know">SABER</span></td><td>Qué tipo de plática o actividad toca. Solo para ti.</td></tr>
+<tr><td><b>Indicaciones / datos</b></td><td><span class="tag know">SABER</span></td><td>Ideas y datos para platicar. No tienes que usarlos todos: escoge 1 o 2 y suéltalos con tus palabras.</td></tr>
+<tr><td><b>Tu postura</b> (podcast)</td><td><span class="tag know">SABER</span></td><td>Una opinión sugerida para que haya debate. Si no piensas igual, di la tuya: lo que cuenta es tener una postura.</td></tr>
+<tr><td><b>Preguntas para el chat</b></td><td><span class="tag say">DECIR</span></td><td>Estas sí se pueden decir tal cual. Hazlas aunque no haya nadie en el chat: quien vea el clip después también contesta.</td></tr>
+<tr><td><b>Reto del día</b></td><td><span class="tag say">DECIR</span></td><td>Anúncialo al entrar al juego y recuérdalo de vez en cuando. Ganar o perder el reto da clip.</td></tr>
+<tr><td><b>Comodines</b></td><td><span class="tag say">DECIR</span></td><td>Munición para cuando te mueras, ganes, esperes, te asustes o te quedes callado. Chayo te los pasa al oído; tú solo los dices a tu modo.</td></tr>
+<tr><td><b>Clips que buscamos hoy</b></td><td><span class="tag see">MIRAR</span></td><td>Momentos que ojalá pasen. Si pasa uno, márcalo como clip. No se anuncian.</td></tr>
+<tr><td><b>Reloj del bloque</b></td><td><span class="tag see">MIRAR</span></td><td>Es una guía, no una regla. Si la plática está buena, sigue. Chayo te avisa un minuto antes.</td></tr>
+<tr><td><b>Investigación / expediente</b></td><td><span class="tag know">SABER</span></td><td>Léelo antes de salir para no quedarte sin qué decir. En vivo, Chayo también lo conoce: pregúntale.</td></tr>
+</table></div>
+
+<h2>2. "Dice la Chayo que…" — ¿qué es y qué pasa?</h2>
+<div class="card">
+  <p>Al público <b>no le llega la voz de Chayo</b>: solo tú la oyes en los audífonos. Cuando la escaleta te pone "Dice la Chayo que…", es un <b>recurso al aire</b>: le cuentas a tu audiencia lo que te dijo tu productora. Así el stream no se siente vacío y el personaje existe para ellos. Es opcional.</p>
+  <p><b>No activa a Chayo.</b> El sistema distingue si hablas <i>de</i> ella o <i>con</i> ella:</p>
+  <table>
+    <tr><th>Lo que dices</th><th>¿Chayo responde?</th></tr>
+    <tr><td>"Dice <b>la</b> Chayo que hoy me van a matar"</td><td class="no">No: hablas de ella</td></tr>
+    <tr><td>"<b>La</b> Chayo dice que ya tome agua"</td><td class="no">No</td></tr>
+    <tr><td>"Según Chayo esto vale oro"</td><td class="no">No</td></tr>
+    <tr><td>"<b>Chayo,</b> ¿qué hora es?"</td><td class="ok">Sí: le hablas a ella</td></tr>
+    <tr><td>"Oye <b>Chayo,</b> clip"</td><td class="ok">Sí (marca el clip)</td></tr>
+    <tr><td>"Dice la Chayo que eso me pasa por menso. <b>¡Chayo,</b> clipea eso!"</td><td class="ok">Solo la segunda frase (marca el clip)</td></tr>
+  </table>
+  <p class="muted">Regla fácil: <b>para hablarle, empieza la frase con "Chayo"</b> (sin "la"). Para citarla, di "dice la Chayo".</p>
+</div>
+
+<h2>3. Un día de stream, paso a paso</h2>
+<div class="card"><ol>
+  <li><b>Antes de todo.</b> Doble clic en <i>Iniciar Chayo</i> (escritorio) y deja esa ventana abierta. En la escaleta, el cuadro <i>Chequeo antes de salir</i> debe estar en 🟢: Chayo, disco (calcula los GB del stream con tus grabaciones reales), RAM, OBS, Gemini y escaleta. Si algo sale en 🔴, arréglalo antes de salir; si sales así, Chayo te lo recuerda al aire. Mientras grabas, te avisa cuando al disco le queden 45 y 15 minutos.</li>
+  <li><b>¿Podcast sin tema?</b> En <i>Preparar escaleta</i> elige Podcast y dale <i>💡 Sugerir 5 temas en tendencia</i>: busca en Google Trends (LATAM, España, EE. UU.), Google News y Reddit (lo viral entre streamers), sin política ni religión, y verifica cada tema. Marca los que te gusten, <i>Usar los marcados</i> y luego <i>Investigar y armar</i>. Se actualiza cada hora (↻ para buscar de nuevo).</li>
+  <li><b>Antes (unos 15 min).</b> Abre la escaleta y en <i>Preparar escaleta</i> elige Videojuego o Podcast. Dale <i>Investigar y armar</i>. Lee <b>solo</b> esto: el gancho de apertura, el reto o los temas, el chiste recurrente y los "clips que buscamos". Con eso basta.</li>
+  <li><b>Sales al aire.</b> La escaleta arranca sola en <i>Apertura</i>. Di tu gancho de 60 s.</li>
+  <li><b>Cambias escenas como siempre.</b> La escaleta te sigue: FullFace/Talking = plática, Play = gameplay, Ended = despedida. Chayo nunca te cambia la escena.</li>
+  <li><b>En la plática</b> (antes o después del juego, o en el podcast): mira el bloque actual, di el gancho de 3 s y platica con las indicaciones. Chayo te avisa cuando falte un minuto.</li>
+  <li><b>En el gameplay no hay reloj.</b> Juega. Cuando te mueras, ganes, te asustes o te quedes callado, Chayo te pasa un comodín. También están los botones en la página.</li>
+  <li><b>Clips.</b> Si pasó algo bueno, di "Chayo, clip" (o usa el botón). Aparece en la lista de la página.</li>
+  <li><b>Despedida.</b> Pon la escena Ended y di el gancho de cierre. Dos minutos después de terminar, la escaleta se detiene sola.</li>
+</ol></div>
+
+<h2>4. Si te quedas en blanco</h2>
+<div class="card"><ul>
+  <li><b>Pregúntale a Chayo:</b> "Chayo, ¿de qué hablo?" o "Chayo, dame un dato del juego".</li>
+  <li><b>Usa un comodín:</b> los botones de la página o espera unos segundos; si hay silencio, Chayo te pasa uno.</li>
+  <li><b>Narra lo que haces</b>, como si te vieran 10,000 personas: "Voy por la izquierda, aquí siempre hay alguien escondido…"</li>
+  <li><b>Haz una pregunta al chat</b> de la lista, aunque no haya nadie.</li>
+  <li><b>Retoma el chiste recurrente.</b></li>
+</ul></div>
+
+<h2>5. Clips: la razón de todo esto</h2>
+<div class="card">
+  <p>Un clip viral necesita que <b>en los primeros 3 segundos</b> pase o se diga algo que enganche: una pregunta polémica, una exageración, una confesión, un susto o un reto. Por eso cada bloque trae un gancho de 3 s.</p>
+  <p><b>El hábito:</b> gancho → momento → remate → "Chayo, clip".</p>
+  <table>
+    <tr><th>Dices</th><th>Qué marca</th></tr>
+    <tr><td><span class="cmd">Chayo, clip</span> / botón Clip</td><td>El final exacto; el inicio se busca en el minuto y medio anterior</td></tr>
+    <tr><td><span class="cmd">Chayo, clip de 30 segundos</span></td><td>Los 30 s anteriores, exactos</td></tr>
+    <tr><td><span class="cmd">Chayo, empieza clip</span> … <span class="cmd">Chayo, termina clip</span></td><td>Desde que dices "empieza" hasta "termina", exacto</td></tr>
+  </table>
+  <p class="muted">La bitácora queda en <code>data\clips\</code> (la ruta exacta aparece en la página), con la hora de la grabación, la transcripción y el bloque de la escaleta, para tu posproducción.</p>
+</div>
+
+<h2>6. Comandos de voz útiles</h2>
+<div class="card"><table>
+  <tr><th>Dices</th><th>Pasa</th></tr>
+  <tr><td><span class="cmd">Chayo, escaleta de Phasmophobia</span></td><td>Arma la escaleta de ese juego (tarda un minuto)</td></tr>
+  <tr><td><span class="cmd">Chayo, arma la escaleta de podcast sobre A, B y C</span></td><td>Investiga los temas y arma el podcast</td></tr>
+  <tr><td><span class="cmd">Chayo, arma la escaleta</span></td><td>Escaleta del juego que tengas abierto</td></tr>
+  <tr><td><span class="cmd">Chayo, ¿…?</span></td><td>Cualquier pregunta: dato, clima, traducción…</td></tr>
+  <tr><td><span class="cmd">Chayo, repítemelo más lento</span></td><td>Repite lo último</td></tr>
+  <tr><td><span class="cmd">Chayo, pon la escena de juego</span></td><td>Cambia la escena (solo si tú lo pides)</td></tr>
+  <tr><td><span class="cmd">Chayo, pausa</span> / <span class="cmd">Chayo, regresamos</span></td><td>Escena de pausa con el micro silenciado, y regreso</td></tr>
+</table>
+<p class="muted">Chayo solo te escucha mientras OBS transmite o graba.</p></div>
+
+<h2>7. Preguntas frecuentes</h2>
+<div class="card">
+  <p><b>¿Y si no sigo la escaleta?</b> No pasa nada. Es apoyo, no examen. Muchos días vas a usar la mitad.</p>
+  <p><b>¿Me salto un bloque?</b> Botón ▶ en la página. ◀ para regresar. También puedes tocar la fase arriba.</p>
+  <p><b>¿Y si el bloque se acaba y sigo platicando?</b> Sigue. El reloj solo avisa.</p>
+  <p><b>¿Y si no hay nadie viendo?</b> Habla igual, como si hubiera gente: lo que digas hoy puede ser el clip que te traiga gente mañana.</p>
+  <p><b>Algo de la escaleta no tiene sentido o no es mi estilo.</b> Sáltalo, y avísame para corregir cómo se generan.</p>
+</div>
+</div>
+</body>
+</html>

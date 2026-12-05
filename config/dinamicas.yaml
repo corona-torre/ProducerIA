@@ -1,0 +1,103 @@
+# Dinámicas personales: formatos para cuando "no sé de qué hablar" y no quieres jugar en silencio.
+# Todas funcionan con poca gente (si no hay chat, Morris contesta solo) y terminan en un clip.
+# La escaleta elige 5-8 por stream y las personaliza con lo que Chayo sabe de Morris (memoria).
+# cuando: platica (bloques sin juego) | gameplay (mientras juega) | ambas
+# Edita, agrega o quita libremente.
+
+dinamicas:
+  - nombre: La vez que…
+    cuando: ambas
+    como: Una historia real de Morris en 60-90 s, con inicio, problema y remate. Mejor si es vergonzosa o absurda.
+    clip: La historia completa es el clip; arranca con la frase más fuerte.
+  - nombre: Opinión impopular
+    cuando: ambas
+    como: Morris suelta una opinión que casi nadie comparte (de juegos, comida, música, la vida) y la defiende 1 minuto. El chat vota a favor o en contra.
+    clip: "Arranca con 'Opinión impopular:' y la frase sin rodeos."
+  - nombre: Top 3 sin pensarlo
+    cuando: ambas
+    como: Un top 3 rápido y personal (juegos que odia, comidas de stream, peores jefes, canciones para jugar). Del 3 al 1, con una razón corta cada uno.
+    clip: El número 1 con su razón.
+  - nombre: ¿Qué prefieres?
+    cuando: ambas
+    como: Dos opciones absurdas o difíciles; Morris escoge, explica, y le pregunta al chat. Si no hay chat, discute consigo mismo.
+    clip: La pregunta + su respuesta inesperada.
+  - nombre: Confesión gamer
+    cuando: ambas
+    como: Algo que nunca había dicho (juego que nunca terminó, trampa que hizo, juego "malo" que ama, algo que finge que le gusta).
+    clip: "'Les tengo que confesar algo…' y la confesión."
+  - nombre: Califica mi jugada
+    cuando: gameplay
+    como: Después de una jugada buena o desastrosa, Morris pide calificación del 1 al 10 y él se pone su propia calificación (siempre exagerada).
+    clip: La jugada + "¿cuánto le dan?"
+  - nombre: Narrador de documental
+    cuando: gameplay
+    como: Durante 1-2 minutos Morris narra lo que hace como documental de naturaleza o como comentarista deportivo.
+    clip: La narración en el momento más tenso.
+  - nombre: Predicción con apuesta
+    cuando: gameplay
+    como: Antes de la partida o del momento clave, Morris predice qué va a pasar y apuesta un castigo ligero si falla.
+    clip: La predicción y el resultado.
+  - nombre: El juicio del chat
+    cuando: ambas
+    como: Morris cuenta una decisión suya real (de la vida o del juego) y el chat decide si fue culpable o inocente.
+    clip: "La historia + 'ustedes díganme: ¿culpable o inocente?'"
+  - nombre: Antes y ahora
+    cuando: platica
+    como: Cómo era Morris con los juegos (o con algo de su vida) de niño o adolescente contra cómo es ahora.
+    clip: El contraste más chistoso.
+  - nombre: Mi primera vez con…
+    cuando: ambas
+    como: Su primer recuerdo con algo (primera consola, primer juego que lo hizo enojar, primer stream, primer trabajo).
+    clip: El detalle más específico del recuerdo.
+  - nombre: Lo que nadie te dice de…
+    cuando: platica
+    como: Morris explica lo que nadie te dice de algo que él conoce bien (hacer stream, su trabajo, un juego, un hobby).
+    clip: "'Lo que nadie te dice de ___ es…'"
+  - nombre: Reacción en frío
+    cuando: ambas
+    como: El chat (o Chayo) le pasa algo para reaccionar sin preparación (un tráiler, una opinión rara, un dato) y Morris reacciona en el momento.
+    clip: Su primera reacción.
+  - nombre: Pregunta incómoda de la Chayo
+    cuando: ambas
+    como: Morris dice "Dice la Chayo que me pregunte…" y contesta una pregunta personal que Chayo le hizo al oído. (Usar máximo una vez por stream.)
+    clip: La pregunta + la respuesta honesta.
+  - nombre: Defiende lo indefendible
+    cuando: ambas
+    como: Morris tiene 60 s para defender algo absurdo (que la pizza con piña es la mejor, que el peor juego de la historia es una obra de arte).
+    clip: Su argumento más ridículo dicho con toda seriedad.
+  - nombre: Mi regla de oro
+    cuando: ambas
+    como: Una regla personal que Morris sigue en los juegos o en la vida, y por qué (de dónde la aprendió).
+    clip: La regla dicha en una frase.
+  - nombre: Lo peor que me ha pasado jugando
+    cuando: ambas
+    como: La peor experiencia real (se fue la luz, perdió una partida épica, alguien lo trolleó, se le borró una partida).
+    clip: El momento exacto en que todo salió mal.
+  - nombre: El chat me programa
+    cuando: gameplay
+    como: Por los siguientes 5 minutos el chat decide una regla (solo cuchillo, no correr, hablar con acento). Si no hay chat, Morris se pone una regla él mismo.
+    clip: El momento en que la regla lo hace fallar o lo hace ganar.
+  - nombre: Hot take relámpago
+    cuando: ambas
+    como: "Ronda rápida: Morris contesta 'sí o no' con una frase a 5-6 preguntas seguidas (¿los remakes valen la pena? ¿jugar en fácil es de cobardes?)."
+    clip: La respuesta más polémica.
+  - nombre: Si yo hiciera el juego
+    cuando: gameplay
+    como: Morris dice qué cambiaría del juego que está jugando si él fuera el desarrollador.
+    clip: Su idea más loca.
+  - nombre: Historia de mi setup
+    cuando: platica
+    como: Algo de su setup o de su cuarto con historia detrás (la silla, el control viejo, la cámara, un objeto raro).
+    clip: El objeto + la historia en 30 s.
+  - nombre: Rating de la vida diaria
+    cuando: platica
+    como: Morris califica cosas de su día o de la vida cotidiana como si fueran juegos ("el tráfico de hoy: 2 de 10, jefe final injusto").
+    clip: La calificación más exagerada.
+  - nombre: Consejo que nadie pidió
+    cuando: ambas
+    como: Morris da un consejo real de algo que aprendió a la mala.
+    clip: El consejo en una frase.
+  - nombre: Retomando la otra vez
+    cuando: ambas
+    como: Morris retoma algo que contó en un stream anterior (lo sabe Chayo por la memoria) y cuenta cómo terminó o si sigue pensando igual.
+    clip: '"La otra vez les conté que… pues resulta que…"'

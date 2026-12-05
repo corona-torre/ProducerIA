@@ -1,0 +1,4 @@
+sounddevice>=0.5
+soundfile>=0.12
+numpy>=1.26
+webrtcvad-wheels>=2.0

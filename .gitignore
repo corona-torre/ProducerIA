@@ -1,0 +1,28 @@
+# --- Secretos (contraseña de OBS, llave de Gemini, sesión de Social Stream) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Datos personales y de streams: transcripciones, memoria de Chayo, chat, clips,
+#     reportes, escaletas, logs, carpeta de grabaciones. Nunca al repo. ---
+data/
+
+# --- Audio: grabaciones de voz de Morris y referencias de clonación de voz (biométrico) ---
+samples/
+voices/
+*.wav
+*.pcm
+*.mp3
+*.mp4
+
+# --- Entornos, cachés y logs ---
+.venv/
+__pycache__/
+*.pyc
+*.log
+gpu_log.csv
+
+# --- Configuración local de Claude Code (permisos y rutas de esta PC) ---
+.claude/settings.local.json

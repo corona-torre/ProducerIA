@@ -1,0 +1,129 @@
+services:
+  controller:
+    build: ./controller
+    container_name: producer-controller
+    restart: unless-stopped
+    env_file: .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # fuerza IPv4 del host
+    environment:
+      OBS_HOST: host.docker.internal
+      OBS_PORT: "4455"
+      SHOW_CONFIG: /config/show.yaml
+      CHAYO_CONFIG: /config/chayo.yaml
+      VOICE_URL: http://voice:8766
+      VOICE_BACKEND: gemini            # gemini | local (Qwen3-TTS)
+      GEMINI_URL: http://gemini:8768
+      GEMINI_PUBLIC_URL: http://127.0.0.1:8768   # el puente (Windows) lee el stream aquí
+      LLM_URL: http://llm:11434
+      LLM_MODEL: qwen3:8b
+      DATA_DIR: /data
+      TZ: America/Mexico_City   # fecha/hora local (escaleta, bitácora)
+      HOST_DATA_DIR: 'C:\Users\coron\sites\ProducerIA\data'   # solo para mostrar rutas en la página
+    volumes:
+      - ./config:/config:ro
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8765:8765"   # solo accesible desde esta PC
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 256M
+
+  # Cerebro local de Chayo (LLM en CPU). Apagado en streams: ocupa ~8 GB de RAM y con el
+  # juego + OBS se acabó la memoria (stream congelado 2026-10-08). Chayo responde con Gemini.
+  # Solo comentarios espontáneos y resumen de tema dependen de él. Arranca con:
+  #   docker compose --profile local up -d llm
+  llm:
+    image: ollama/ollama:latest
+    container_name: producer-llm
+    profiles: ["local"]
+    restart: "no"
+    environment:
+      OLLAMA_MODELS: /models/ollama
+      OLLAMA_KEEP_ALIVE: "-1"        # modelo siempre cargado
+      OLLAMA_NUM_PARALLEL: "1"
+    volumes:
+      - V:/AI/models:/models
+    ports:
+      - "127.0.0.1:11434:11434"
+    deploy:
+      resources:
+        limits:
+          cpus: "6"
+          memory: 10G   # qwen3:8b ≈ 5.2 GB + contexto
+
+  # Transcripción de tu micrófono (Whisper; GPU con respaldo a CPU)
+  stt:
+    build: ./stt
+    container_name: producer-stt
+    restart: unless-stopped
+    environment:
+      WHISPER_MODEL: small
+      WHISPER_THREADS: "4"
+      WHISPER_DEVICE: auto   # auto = GPU (~0.6 GB VRAM) y si falla CPU; "cpu" = como antes
+    volumes:
+      - V:/AI/models:/models
+    ports:
+      - "127.0.0.1:8767:8767"
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 3G
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # Voz de Chayo en la nube (Gemini Live, ~1.5-3 s al primer audio, sin GPU local).
+  # Con tope de gasto mensual (BUDGET_USD). Arranca con: docker compose --profile gemini up -d gemini
+  gemini:
+    build: ./gemini-live
+    container_name: producer-gemini
+    profiles: ["gemini"]
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      GEMINI_MODEL: gemini-2.5-flash-native-audio-latest
+      GEMINI_VOICE: Kore
+      GEMINI_TEMPERATURE: "0.4"   # grupo B: dicción más estable
+      BUDGET_USD: "9"
+      DATA_DIR: /data
+      TZ: America/Mexico_City
+      PERSONA: /config/personaje.md
+    volumes:
+      - ./config:/config:ro
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8768:8768"
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
+
+  # Voz local de Chayo (Qwen3-TTS, GPU ~4.3 GB VRAM). No arranca sola:
+  #   docker compose --profile voz up -d voice
+  voice:
+    build: ./voice
+    container_name: producer-voice
+    profiles: ["voz"]
+    environment:
+      HF_HOME: /models/hf
+      VOICE_DIR: /voice
+    volumes:
+      - V:/AI/models:/models
+      - ./voices/dona-chayo:/voice:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "4"     # la generación depende bastante de CPU
+          memory: 8G
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

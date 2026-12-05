@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escaleta</title>
+<style>
+  :root { --bg:#0f1115; --panel:#181b22; --text:#e8e8ea; --muted:#9aa0aa; --accent:#f5b301; --warn:#ff6b4a; --game:#4aa3ff; --ok:#3ecf8e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.4 system-ui, Segoe UI, sans-serif; }
+  header { padding:12px 18px; border-bottom:1px solid #262a33; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:19px; margin:0; flex:1; min-width:220px; }
+  .muted { color:var(--muted); }
+  .today { font-weight:700; text-transform:capitalize; }
+  .badge { padding:2px 10px; border-radius:999px; font-size:13px; font-weight:700; background:#2a2f3a; }
+  .badge.live { background:var(--ok); color:#111; }
+  .phases { display:flex; gap:6px; padding:10px 18px; flex-wrap:wrap; }
+  .phase { padding:6px 12px; border-radius:999px; background:#20242c; cursor:pointer; font-size:14px; }
+  .phase.cur { background:var(--accent); color:#111; font-weight:700; }
+  .phase.cur.gameplay { background:var(--game); }
+  main { display:grid; grid-template-columns: 2fr 1fr; gap:14px; padding:6px 18px 18px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--panel); border-radius:12px; padding:14px 16px; margin-bottom:14px; }
+  .label { color:var(--accent); font-weight:700; letter-spacing:.05em; font-size:13px; }
+  h2 { font-size:30px; margin:6px 0 4px; }
+  .timer { font-size:52px; font-weight:800; font-variant-numeric: tabular-nums; }
+  .timer.low { color:var(--warn); }
+  .timer.idle { color:var(--muted); }
+  .seg { display:inline-block; background:#2a2f3a; border-radius:999px; padding:2px 10px; font-size:13px; }
+  .hook { border-left:4px solid var(--warn); padding:6px 10px; margin:10px 0; font-size:19px; font-weight:700; }
+  ul { margin:8px 0 0; padding-left:20px; } li { margin:4px 0; }
+  .row { display:flex; justify-content:space-between; gap:8px; padding:5px 8px; border-radius:8px; }
+  .row.cur { background:#2b2410; color:var(--accent); font-weight:700; }
+  .com { padding:6px 8px; border-left:3px solid #343a46; margin:6px 0; }
+  .com.used { opacity:.4; text-decoration:line-through; }
+  .tag { font-size:12px; color:var(--game); text-transform:uppercase; font-weight:700; }
+  button { background:#262a33; color:var(--text); border:1px solid #343a46; border-radius:8px; padding:7px 12px; font-size:14px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#111; font-weight:700; border-color:var(--accent); }
+  button.stop { background:var(--warn); color:#111; font-weight:700; border-color:var(--warn); }
+  .pre { white-space:pre-wrap; }
+  .sec { border-left:4px solid; padding:4px 0 4px 12px; margin:12px 0; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; padding:0 18px 6px; font-size:14px; color:var(--muted); }
+  .path { font-family:Consolas, monospace; font-size:12px; word-break:break-all; color:var(--muted); cursor:pointer; }
+  .clip { padding:7px 8px; border-radius:8px; background:#20242c; margin:6px 0; font-size:14px; }
+  .clip b { color:var(--accent); }
+  details summary { cursor:pointer; color:var(--accent); font-weight:700; font-size:13px; letter-spacing:.05em; }
+  form { display:grid; gap:8px; margin-top:10px; }
+  input, textarea, select { background:#0f1115; color:var(--text); border:1px solid #343a46; border-radius:8px; padding:7px 9px; font:inherit; width:100%; }
+  textarea { min-height:70px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  #genmsg { font-size:14px; }
+  .chk { display:flex; gap:8px; padding:6px 0; border-bottom:1px solid #262a33; font-size:14px; }
+  .chk:last-child { border-bottom:0; }
+  .chk .dot { flex:none; }
+  .bar { height:8px; background:#262a33; border-radius:4px; margin:6px 0 2px; position:relative; overflow:hidden; }
+  .bar i { position:absolute; inset:0 auto 0 0; border-radius:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Escaleta</h1>
+  <span class="today" id="today"></span>
+  <span class="badge" id="status"></span>
+  <a href="/escaleta/manual" target="_blank" style="color:var(--accent)">? Manual</a>
+  <a href="/reporte/view" target="_blank" style="color:var(--accent)">📊 Reporte</a>
+  <button onclick="act('anterior')" title="Bloque anterior">◀</button>
+  <button id="startbtn" class="primary" onclick="toggleStart()">▶ Iniciar</button>
+  <button onclick="act('siguiente')" title="Bloque siguiente">▶</button>
+</header>
+<div class="phases" id="phases"></div>
+<div class="legend"><span>🔴 <b>DECIR</b>: en voz alta, con tus palabras</span><span>🔵 <b>SABER</b>: solo para ti</span><span>🟢 <b>MIRAR</b>: estar al pendiente</span></div>
+<main>
+  <section id="mainpane"></section>
+  <aside>
+    <div class="card"><details id="check" open>
+      <summary id="checksum">CHEQUEO ANTES DE SALIR</summary>
+      <div id="checks"></div>
+    </details></div>
+    <div class="card"><details id="prep">
+      <summary>PREPARAR ESCALETA</summary>
+      <form onsubmit="generate(event)">
+        <div class="two">
+          <select id="f_formato" onchange="formView()">
+            <option value="juego">Videojuego</option>
+            <option value="podcast">Podcast / plática (sin juego)</option>
+          </select>
+          <input id="f_horas" type="number" min="1" max="8" step="0.5" value="4" title="Horas">
+        </div>
+        <input id="f_juego" placeholder="Juego (vacío = el detectado)">
+        <textarea id="f_temas" placeholder="Temas, uno por renglón. Vacío = plática personal (dinámicas sobre ti, sin noticias)" style="display:none"></textarea>
+        <div id="trendbox" style="display:none">
+          <div class="two"><button type="button" onclick="trends(false)">💡 Sugerir 5 temas en tendencia</button>
+            <button type="button" onclick="trends(true)" title="Ignora la búsqueda de esta hora">↻ Buscar de nuevo</button></div>
+          <div id="trendmsg" class="muted" style="font-size:13px;margin-top:4px"></div>
+          <div id="trends"></div>
+        </div>
+        <button class="primary" type="submit">Investigar y armar</button>
+        <div id="genmsg" class="muted"></div>
+      </form>
+      <div class="label" style="margin-top:12px">ESCALETAS GUARDADAS</div>
+      <div class="two" style="margin-top:6px"><select id="saved"></select><button onclick="loadSaved()">Usar esta</button></div>
+    </details></div>
+    <div class="card"><div class="label">BITÁCORA DE CLIPS</div>
+      <div class="path" id="clippath" title="Clic para copiar"></div>
+      <div id="clips"></div></div>
+    <div id="side"></div>
+    <div class="card"><details id="memo">
+      <summary id="memosum">LO QUE CHAYO SABE DE TI</summary>
+      <div class="muted" style="font-size:13px;margin:6px 0">Lo aprende de lo que platicas en vivo y de lo que le contestas. Solo en esta PC. Si algo está mal, bórralo (✕).</div>
+      <button type="button" onclick="learnPast()">Aprender de streams anteriores</button>
+      <div id="memomsg" class="muted" style="font-size:13px;margin-top:4px"></div>
+      <div id="memolist"></div>
+    </details></div>
+  </aside>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const NAMES = {apertura:"Apertura", prejuego:"Antes del juego", gameplay:"Gameplay", postjuego:"Después del juego", programa:"Programa", despedida:"Despedida"};
+const MOMENTS = {muerte:"Al morir / perder", logro:"Al lograrlo", espera:"En espera / lobby", susto:"Susto / tensión", silencio:"Si hay silencio", chat:"Para meter al chat"};
+const fmt = s => s == null ? "--:--" : `${String(Math.floor(s / 60)).padStart(2,"0")}:${String(s % 60).padStart(2,"0")}`;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let last = null;
+async function act(cmd) { await fetch(`/escaleta/${cmd}`); refresh(); }
+function toggleStart() {
+  if (last && last.started && !confirm("¿Detener la escaleta? Los relojes se paran (la escaleta se queda).")) return;
+  act(last && last.started ? "detener" : "iniciar");
+}
+function formView() {
+  const pod = $("f_formato").value === "podcast";
+  $("f_temas").style.display = pod ? "" : "none";
+  $("trendbox").style.display = pod ? "" : "none";
+  $("f_juego").style.display = pod ? "none" : "";
+}
+let trendItems = [];
+async function trends(refresh) {
+  $("trendmsg").textContent = "Buscando en Google Trends, Google News y Reddit, y verificando… (30-90 s)";
+  $("trends").innerHTML = "";
+  try {
+    const r = await fetch(`/escaleta/tendencias?refrescar=${refresh}`);
+    const body = await r.json();
+    if (!r.ok) { $("trendmsg").textContent = `Error: ${body.detail}`; return; }
+    trendItems = body.temas;
+    $("trendmsg").textContent = `${body.temas.length} temas de ${body.senales} señales · ${body.generado}. Marca los que quieras y dale «Usar los marcados».`;
+    $("trends").innerHTML = body.temas.map((t, i) => `<label class="com" style="display:block;cursor:pointer">
+        <input type="checkbox" id="tr${i}" style="width:auto;margin-right:6px">
+        <b>${esc(t.tema)}</b> <span class="seg">${esc(t.categoria)} · ${esc(t.region)}${t.potencial === "alto" ? " · 🔥" : ""}</span>
+        <div style="font-size:14px;margin-top:4px">${esc(t.por_que)}</div>
+        <div style="font-size:14px;margin-top:4px">🔴 <i>“${esc(t.gancho_3s)}”</i></div>
+        <div class="muted" style="font-size:13px;margin-top:2px">Ángulo: ${esc(t.angulo)}</div>
+        <div class="muted" style="font-size:12px;margin-top:2px">Señal: ${esc(t.senal)} · Fuente: ${esc(t.fuente)}</div>
+      </label>`).join("") + `<button type="button" class="primary" style="margin-top:8px" onclick="useTrends()">Usar los marcados</button>`;
+  } catch (e) { $("trendmsg").textContent = "Sin conexión con el controlador"; }
+}
+function useTrends() {
+  const picked = trendItems.filter((t, i) => $(`tr${i}`).checked)
+    .map(t => `${t.tema} — ${t.por_que}`.replace(/\|/g, "/").replace(/\n/g, " "));
+  if (!picked.length) { $("trendmsg").textContent = "Marca al menos uno."; return; }
+  const cur = $("f_temas").value.trim();
+  $("f_temas").value = (cur ? cur + "\n" : "") + picked.join("\n");
+  $("trendmsg").textContent = `Agregados ${picked.length}. Ajusta las horas y dale «Investigar y armar».`;
+}
+async function generate(ev) {
+  ev.preventDefault();
+  const q = new URLSearchParams({formato: $("f_formato").value, horas: $("f_horas").value,
+    juego: $("f_juego").value, temas: $("f_temas").value.split("\n").map(t => t.trim()).filter(Boolean).join("|")});
+  $("genmsg").textContent = "Investigando y armando… (1-3 min, no cierres la página)";
+  const t = Date.now();
+  try {
+    const r = await fetch(`/escaleta/generar?${q}`);
+    const body = await r.json();
+    $("genmsg").textContent = r.ok ? `Lista en ${Math.round((Date.now() - t) / 1000)} s: ${body.titulo_stream}` : `Error: ${body.detail}`;
+  } catch (e) { $("genmsg").textContent = "Error de conexión"; }
+  refresh();
+}
+async function refreshSaved() {
+  try {
+    const r = await (await fetch("/escaleta/guardadas")).json();
+    $("saved").innerHTML = r.escaletas.map(e => `<option value="${esc(e.archivo)}">${esc(e.archivo)} · ${esc(e.titulo || "")}</option>`).join("");
+  } catch (e) {}
+}
+async function loadSaved() {
+  if (!$("saved").value || (last && last.started && !confirm("La escaleta está en curso. ¿Cambiarla?"))) return;
+  await fetch(`/escaleta/cargar/${encodeURIComponent($("saved").value)}`); refresh();
+}
+function blocksOf(p, ph) {
+  if (["prejuego","postjuego","programa"].includes(ph)) return p[ph] || [];
+  if (ph === "apertura" || ph === "despedida") return p[ph] ? [{titulo: NAMES[ph], ...p[ph]}] : [];
+  return [];
+}
+// What to do with each part: 🔴 say it (own words) · 🔵 know it (for you) · 🟢 watch it
+const KIND = {say: ["🔴", "DECIR", "var(--say)"], know: ["🔵", "SABER", "var(--know)"], see: ["🟢", "MIRAR", "var(--see)"]};
+function sec(kind, title, body, extra = "") {
+  const [emo, word, color] = KIND[kind];
+  return `<div class="sec" style="border-left-color:${color}${extra}"><div class="label" style="color:${color}">${emo} ${word} · ${title}</div>${body}</div>`;
+}
+const list = items => `<ul>${(items || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+function timedPane(st, p, blocks) {
+  const b = blocks[st.block] || {};
+  const rem = st.started ? st.remaining_s : (b.minutos || 0) * 60;
+  let html = `<div class="card"><div class="muted" style="font-size:13px">${st.started ? "AHORA" : "SIGUE (sin iniciar)"}</div><h2>${esc(b.titulo)}</h2>
+    <span class="seg">${esc(b.segmento || b.tema || "libre")}</span>`
+    + sec("see", "Reloj del bloque (guía, no regla)", `<div class="timer ${!st.started ? "idle" : rem <= 60 ? "low" : ""}">${fmt(rem)}</div>`)
+    + (b.gancho_3s ? sec("say", "Gancho de 3 s: arranca el bloque con esto", `<div class="hook">“${esc(b.gancho_3s)}”</div>`) : "")
+    + (b.dinamica || (b.indicaciones || []).length ? sec("know", "Qué toca y con qué platicar (escoge 1-2)", `<p>${esc(b.dinamica)}</p>${list(b.indicaciones)}`) : "")
+    + (b.postura ? sec("know", "Tu postura (si piensas distinto, di la tuya)", `<p>${esc(b.postura)}</p>`) : "")
+    + ((b.preguntas_chat || []).length ? sec("say", "Preguntas para el chat (tal cual, aunque no haya nadie)", list(b.preguntas_chat)) : "")
+    + `</div>` + research(p, b);
+  if (st.phase === "apertura")
+    html += `<div class="card">${sec("say", "Gancho de apertura 60 s (léelo antes, dilo de memoria)", `<p class="pre">${esc(p.gancho_apertura)}</p>`)}${gagHtml(p.running_gag)}</div>`;
+  if (st.phase === "despedida")
+    html += `<div class="card">${sec("say", "Gancho de cierre", `<p>${esc((p.despedida || {}).gancho_cierre)}</p>`)}</div>`;
+  if (st.phase === "programa") html += comodinCard(st, p, p.comodines || []);
+  html += sourcesCard(p);
+  return html;
+}
+function sourcesCard(p) {
+  const f = p.fuentes || [], v = p.verificacion || [];
+  const warn = p.verificada === false ? `<p class="hook">⚠ No se pudo verificar: revisa que nada sea inventado.</p>` : "";
+  if (!f.length && !v.length && !warn) return "";
+  return `<div class="card">${sec("know", "¿De dónde sale cada dato?", warn
+    + (f.length ? list(f.map(x => `“${x.frase}” ← ${x.fuente}`)) : `<p class="muted">Ninguna afirmación con fuente: todo es pregunta, reto o plan.</p>`)
+    + (v.length ? `<p class="muted">Corregido por el verificador:</p>` + list(v) : ""))}</div>`;
+}
+function gagHtml(g) {
+  if (!g) return "";
+  if (typeof g === "string") return sec("say", "Chiste recurrente (cuando salga natural)", `<p>${esc(g)}</p>`);
+  return sec("say", "Chiste recurrente del día (3-6 veces, con tus palabras)",
+    `<p><b>${esc(g.idea)}</b></p><div class="muted" style="font-size:13px">Sale de: ${esc(g.de_donde_sale)}</div>${list(g.ejemplos)}`);
+}
+function research(p, b) {
+  const r = (p.investigacion || []).find(x => b.tema && x.tema.toLowerCase() === String(b.tema).toLowerCase());
+  return r && r.resumen ? `<div class="card">${sec("know", "Investigación: " + esc(r.tema), `<details><summary>ver</summary><p class="pre">${esc(r.resumen)}</p></details>`)}</div>` : "";
+}
+function comodinCard(st, p, items) {
+  const used = new Set(st.used_comodines || []);
+  const keys = Object.keys(MOMENTS).filter(k => items.some(c => c.cuando === k));
+  let body = `<div style="margin:8px 0">${keys.map(k => `<button onclick="act('comodin/${k}')">${MOMENTS[k]}</button>`).join(" ")}</div>`;
+  for (const k of keys) {
+    body += `<div class="tag" style="margin-top:8px">${MOMENTS[k]}</div>` + items.map((c, i) => [c, i]).filter(([c]) => c.cuando === k).map(([c, i]) =>
+      `<div class="com ${used.has(i) ? "used" : ""}">${esc(c.idea)} ${c.segmento ? `<span class="seg">${esc(c.segmento)}</span>` : ""}</div>`).join("");
+  }
+  return `<div class="card">${sec("say", "Comodines (Chayo te los pasa; dilos a tu modo)", body)}</div>`;
+}
+function gamePane(st, p) {
+  const g = p.gameplay || {};
+  return `<div class="card"><div class="muted" style="font-size:13px;color:var(--game)">GAMEPLAY · sin reloj, el juego manda</div>`
+    + sec("say", "Reto del día (anúncialo y recuérdalo)", `<h2>${esc(g.reto_del_dia || "Reto del día")}</h2>`)
+    + sec("see", "Tiempo jugando", `<div>${st.started ? fmt(st.phase_elapsed_s) : "Sin iniciar"}</div>`)
+    + `</div>` + comodinCard(st, p, g.comodines || []);
+}
+function clipsTargets(p) {
+  const items = p.clips_objetivo || [];
+  if (!items.length) return "";
+  return `<div class="card">${sec("see", "Clips que buscamos hoy (si pasa, márcalo; no se anuncian)", items.map(c =>
+    `<div class="com"><b>“${esc(c.gancho_3s)}”</b><br>${esc(c.idea)} <span class="seg">${esc(NAMES[c.fase] || c.fase)}</span><div class="muted" style="font-size:13px">${esc(c.por_que)}</div></div>`).join(""))}</div>`;
+}
+async function refreshClips() {
+  try {
+    const c = await (await fetch("/clips/recent")).json();
+    $("clippath").textContent = c.archivo || `${c.carpeta} (aún sin clips)`;
+    $("clippath").onclick = () => navigator.clipboard && navigator.clipboard.writeText(c.archivo || c.carpeta);
+    $("clips").innerHTML = c.clips.length ? c.clips.map(x =>
+      `<div class="clip"><b>#${x.id}</b> ${esc(x.tipo)}${x.exacto ? " · exacto" : ""} · ${esc(x.grabacion_inicio || x.stream_inicio || "")} → ${esc(x.grabacion_fin || x.stream_fin || "")} (${Math.round(x.duracion_s)} s)
+        <div class="muted">${esc(x.hora_fin ? x.hora_fin.slice(11) : "")} · ${esc(x.bloque || x.fase || x.escena || "")}</div>
+        <div>${esc((x.transcripcion || x.orden || "").slice(-140))}</div></div>`).join("")
+      : `<div class="muted" style="margin-top:6px">Di "Chayo, clip" o usa el botón Clip y aparecen aquí.</div>`;
+  } catch (e) {}
+}
+async function refresh() {
+  try {
+    const st = await (await fetch("/escaleta/state")).json();
+    last = st;
+    $("today").textContent = st.hoy || "";
+    if (!st.plan) {
+      $("title").textContent = "Sin escaleta para hoy — ábrela en «Preparar escaleta»";
+      $("prep").open = true; $("phases").innerHTML = ""; $("mainpane").innerHTML = ""; $("side").innerHTML = "";
+      return;
+    }
+    const p = st.plan;
+    $("title").textContent = p.titulo_stream || "Escaleta";
+    const what = st.formato === "podcast" ? "Podcast" : `${p.juego || "juego"}${p.genero ? " · " + p.genero : ""}`;
+    $("status").textContent = `${what} · ~${p.horas} h · ${st.started ? "EN CURSO " + fmt(st.elapsed_s) : "detenida"}`;
+    $("status").className = "badge" + (st.started ? " live" : "");
+    $("startbtn").textContent = st.started ? "■ Detener" : "▶ Iniciar";
+    $("startbtn").className = st.started ? "stop" : "primary";
+    $("phases").innerHTML = st.phases.map(k => `<span class="phase ${k === st.phase ? "cur " + k : ""}" onclick="act('fase/${k}')">${NAMES[k]}</span>`).join("");
+    const blocks = blocksOf(p, st.phase);
+    $("mainpane").innerHTML = (st.phase === "gameplay" ? gamePane(st, p) : timedPane(st, p, blocks)) + clipsTargets(p);
+    const listFor = ph => blocksOf(p, ph).map((x, k) => `<div class="row ${ph === st.phase && k === st.block ? "cur" : ""}"><span>${esc(x.titulo)}</span><span>${x.minutos || ""}′</span></div>`).join("");
+    const lists = st.phases.filter(ph => ["prejuego","postjuego","programa"].includes(ph))
+      .map(ph => `<div class="card"><div class="label">${NAMES[ph].toUpperCase()}</div>${listFor(ph)}</div>`).join("");
+    const dossier = p.expediente ? `<div class="card"><details><summary>EXPEDIENTE DEL JUEGO</summary><p class="pre">${esc(p.expediente)}</p></details></div>` : "";
+    const dyn = (p.dinamicas || []).length ? `<div class="card">${sec("say", "Dinámicas personales de hoy (cuando no sepas qué decir)",
+      p.dinamicas.map(d => `<div class="com"><b>${esc(d.nombre)}</b> <span class="seg">${d.cuando === "gameplay" ? "jugando" : "plática"}</span>
+        ${d.gancho_3s ? `<div>🔴 <i>“${esc(d.gancho_3s)}”</i></div>` : ""}<div style="font-size:14px">${esc(d.como)}</div>
+        <div class="muted" style="font-size:12px">${esc(d.base || "")}</div></div>`).join(""))}</div>` : "";
+    $("side").innerHTML = dyn + lists + `<div class="card"><div class="label">DESPEDIDA</div><p>${esc((p.despedida || {}).dinamica)}</p></div>` + dossier;
+  } catch (e) { $("title").textContent = "Sin conexión con el controlador"; }
+}
+const DOT = {ok:"🟢", warn:"🟡", fail:"🔴"};
+const COLOR = {ok:"var(--ok)", warn:"var(--accent)", fail:"var(--warn)"};
+let checkState = null;
+async function refreshCheck() {
+  try {
+    const c = await (await fetch("/chequeo")).json();
+    const label = {ok:"todo listo", warn:"revisa lo amarillo", fail:"hay problemas"}[c.estado];
+    $("checksum").innerHTML = `${DOT[c.estado]} CHEQUEO ANTES DE SALIR · ${label}`;
+    if (c.estado !== checkState) { $("check").open = c.estado !== "ok"; checkState = c.estado; }
+    const d = c.disco;
+    const bar = d.libre_gb == null ? "" : (() => {
+      const pct = Math.min(100, Math.round(100 * d.libre_gb / Math.max(d.necesita_gb, 1)));
+      const st = c.checks.find(x => x.id === "disco").status;
+      return `<div class="bar" title="Libre vs necesario"><i style="width:${pct}%;background:${COLOR[st]}"></i></div>
+        <div class="muted" style="font-size:12px">${d.libre_gb} GB libres / ${d.necesita_gb} GB para ${d.horas} h</div>`;
+    })();
+    $("checks").innerHTML = c.checks.map(x => `<div class="chk"><span class="dot">${DOT[x.status]}</span>
+      <div><b>${esc(x.label)}</b><div class="muted">${esc(x.detail)}</div>${x.id === "disco" ? bar : ""}</div></div>`).join("");
+  } catch (e) { $("checksum").textContent = "CHEQUEO ANTES DE SALIR · sin conexión"; }
+}
+const TIPO = {anecdota:"anécdota", gusto:"le gusta", odio:"odia", opinion:"opina", primera_vez:"primera vez", regla:"su regla", meta:"meta", dato:"dato"};
+async function refreshMemo() {
+  try {
+    const m = await (await fetch("/memoria")).json();
+    $("memosum").textContent = `LO QUE CHAYO SABE DE TI (${m.datos.length})`;
+    $("memolist").innerHTML = m.datos.length ? m.datos.map(d => `<div class="clip" style="display:flex;gap:8px">
+        <div style="flex:1"><span class="seg">${esc(TIPO[d.tipo] || d.tipo)}</span> ${esc(d.texto)} <span class="muted" style="font-size:12px">${esc(d.fecha)}</span></div>
+        <button type="button" title="Borrar" onclick="forget('${d.id}')">✕</button></div>`).join("")
+      : `<div class="muted" style="margin-top:6px">Todavía nada. Se llena sola mientras platicas en vivo.</div>`;
+  } catch (e) {}
+}
+async function forget(id) { await fetch(`/memoria/borrar/${id}`); refreshMemo(); }
+async function learnPast() {
+  $("memomsg").textContent = "Leyendo lo que platicaste en streams anteriores… (1-3 min)";
+  try {
+    const r = await (await fetch("/memoria/aprender")).json();
+    $("memomsg").textContent = `Listo: ${r.nuevos} datos nuevos.`;
+  } catch (e) { $("memomsg").textContent = "No se pudo."; }
+  refreshMemo();
+}
+refresh(); refreshClips(); refreshSaved(); refreshCheck(); refreshMemo(); setInterval(refreshMemo, 60000);
+setInterval(refresh, 2000); setInterval(refreshClips, 4000); setInterval(refreshCheck, 15000);
+</script>
+</body>
+</html>

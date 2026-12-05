@@ -1,0 +1,49 @@
+# Configuración del show — editable sin tocar código.
+# Se usan las escenas EXISTENTES de OBS; no se crean escenas nuevas.
+# Clave = nombre usado por Stream Deck / voz. Valor = escena real en OBS.
+
+scenes:
+  Starting: Starting
+  FullFace: FullFace
+  Talking: Talking
+  Play: Play
+  OnlyScreen: OnlyScreen
+  Pause: Pause
+  Ended: Ended
+
+# Escena vertical (Aitum Vertical / TikTok) que acompaña a cada escena horizontal.
+# null = no tocar el canvas vertical.
+vertical:
+  Starting: Starting Tiktok
+  FullFace: FullFace tiktok
+  Talking: FullFace tiktok
+  Play: "Play Tiktok  Sin Promos"   # ojo: dos espacios, igual que en OBS
+  OnlyScreen: OnlyScreen Tiktok
+  Pause: pausa tiktok
+  Ended: Ended Tiktok
+
+audio:
+  mic: Mic 1 Zoom          # Mic1 está oculto en todas las escenas
+  juego: Audio Escritorio
+  musica: Spotify
+
+# Escena a la que cambia el botón de pánico. null = no cambia escena, solo pasa a MANUAL.
+panic_scene: null
+
+# Macros: lista de pasos ejecutados en orden.
+#   scene: <clave de scenes> | previous   (previous = escena guardada por snapshot)
+#   mute / unmute: <clave de audio>
+#   volume_db: { <clave de audio>: <dB> }
+#   snapshot: [<claves de audio>]   guarda volumen+mute actuales y la escena actual
+#   restore: true                   restaura el audio del último snapshot
+#   replay: true                    guarda el replay buffer
+macros:
+  pausa:
+    - snapshot: [mic, juego, musica]
+    - scene: Pause
+    - mute: mic
+  regresar:
+    - restore: true
+    - scene: previous
+  clip:
+    - replay: true
